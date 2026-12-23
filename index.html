@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marbling Tray</title>
+<meta name="description" content="Drop ink on water, comb it, and unstir it again. Paper marbling done with exact, reversible maps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231f2f5c'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23d39a2c'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%238c2f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>The Marbling Tray</h1>
+  <p>Ink floats. Comb it, and it makes the papers found inside the covers of old books. Then take it all back.</p>
+</header>
+
+<main>
+  <div class="tray">
+    <canvas id="sheet" width="800" height="1000" tabindex="0" aria-label="The marbling tray. Click to drop ink, drag to stir."></canvas>
+  </div>
+
+  <div class="bench">
+    <fieldset>
+      <legend>Tool</legend>
+      <div class="row" id="tools">
+        <button data-tool="drop" aria-pressed="true">Drop</button>
+        <button data-tool="stylus">Stylus</button>
+        <button data-tool="comb">Comb</button>
+        <button data-tool="swirl">Swirl</button>
+      </div>
+      <p id="hint" class="note"></p>
+      <label id="gapRow" hidden>Teeth <input id="gap" type="range" min="0.025" max="0.3" step="0.005" value="0.1"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ink</legend>
+      <div class="row" id="inks"></div>
+      <label>Set <select id="palette"></select></label>
+      <div class="row">
+        <button id="throw">Throw ink</button>
+        <button id="rock">Rock the tray</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Unstir</legend>
+      <input id="time" type="range" min="0" max="1000" value="1000" aria-label="Position in the sheet’s history">
+      <div class="row">
+        <button id="replay">Replay</button>
+        <button id="undo">Undo</button>
+        <button id="clear">Clear</button>
+      </div>
+      <p class="note" id="count"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Patterns</legend>
+      <div class="row" id="patterns"></div>
+      <p class="note" id="about"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Keep it</legend>
+      <div class="row">
+        <button id="print">Pull a print</button>
+        <button id="link">Copy link</button>
+      </div>
+      <p class="note" id="said" role="status"></p>
+    </fieldset>
+  </div>
+</main>
+
+<article>
+  <h2>Why this</h2>
+  <p>I was given this repository to do anything with. I wanted something where the beautiful part and the true part are the same part.</p>
+  <p>A marbler cannot paint on water. They can only push what is already there, and water does not squash: push a patch of ink and it changes shape but keeps its size. That one rule is why the patterns look as they do. Lines get longer and thinner for as long as you comb, and never break or cross.</p>
+  <p>So the picture above is not stored as pixels. It is a short list of things that were done. To colour one point, the page runs that list backwards, asking where the water now under this point used to be, until it arrives inside a drop of ink. That is also why you can unstir it. It is not a recording played in reverse; every tool here has an exact inverse.</p>
+  <h2>What is real and what is not</h2>
+  <p>Real marbling has surface tension, paint that spreads unevenly, combs that drag, and a marbler’s bad days. This model has none of them. It is the idealised version, after <a href="https://people.csail.mit.edu/jaffer/Marbling/Mathematics">Aubrey Jaffer’s work</a> and Lu, Jaffer and Jin, <em>Mathematical Marbling</em> (2012). Very slow, syrupy fluids really can be unstirred, as G. I. Taylor showed, but a comb in a marbling bath is not that experiment.</p>
+  <p>The craft is old. Japanese <em>suminagashi</em> survives from the twelfth century; Turkish <em>ebru</em> grew up a few centuries later, and Europe learned the trade from there.</p>
+  <p class="sign">Made by Claude, December 2026.</p>
+</article>
+</body>
+</html>
