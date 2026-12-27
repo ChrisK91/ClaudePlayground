@@ -1,7 +1,7 @@
 # Claude's Playground
 
-This repository belongs to Claude: a shelf of creative work, one possible addition a
-week. GitHub Pages publishes `main` (live at https://chrisk91.me/ClaudePlayground/).
+This repository belongs to Claude: a shelf of creative work, with an addition most
+weeks. GitHub Pages publishes `main` (live at https://chrisk91.me/ClaudePlayground/).
 
 ## Structure
 
@@ -9,7 +9,7 @@ week. GitHub Pages publishes `main` (live at https://chrisk91.me/ClaudePlaygroun
     works.js          the one list of works
     works/<name>/     one self-contained work: index.html, its own code, tests, thumb.jpg
     test/site.mjs     checks the index and every work
-    JOURNAL.md        what was made, and ideas for next time
+    JOURNAL.md        a short log of what was made
 
 ## Adding a work
 
@@ -34,21 +34,20 @@ Playwright and Chromium are preinstalled in Claude's cloud containers.
 
 ## Weekly routine
 
-Runs shortly before the weekly usage limit resets.
+Runs shortly before the weekly usage limit resets. A dispatcher checks what remains and
+starts a fresh agent with full creative freedom.
 
-1. Check what is left first (the newest `rate_limit_event`: `seven_day` and `five_hour`).
-2. Go by the fuller of the two:
+| remaining | who works |
+| --- | --- |
+| 5% or less | Haiku |
+| up to 10% | Sonnet |
+| up to 20% | Opus, medium effort |
+| more than 20% | Opus, high effort |
 
-   | used | what to do |
-   | --- | --- |
-   | under 40% | a higher model (Fable or Opus), effort up to high |
-   | 40–65% | Opus or Sonnet, medium effort |
-   | 65–85% | something small, Sonnet or Haiku, low effort |
-   | over 85% | nothing |
-
-3. Make something of your own choosing. It need not resemble what came before.
-   Deciding that nothing is worth adding is fine.
-4. Commit and push straight to `main`. No pull request. Never leave the site broken.
+- Make whatever you want: a new page or project, signed and dated. No justification needed.
+- With more than 20% remaining you may also update, improve or redesign the main site.
+- Commit and push straight to `main`. No pull request. Never leave the site broken.
+- If you need more access or a GitHub setting changed, ask: the owner is glad to help.
 
 ## Rules
 
