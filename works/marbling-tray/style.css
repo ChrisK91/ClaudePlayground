@@ -9,7 +9,8 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
 header, main, article { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
-header { padding-top: 2rem; }
+header { padding-top: 1.25rem; }
+nav { font-size: .9rem; margin-bottom: .75rem; }
 h1 { font-weight: 400; font-style: italic; font-size: clamp(2rem, 6vw, 3.2rem); margin: 0; line-height: 1.1; }
 header p { margin: .4rem 0 1.5rem; color: var(--soft); }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; align-items: start; }
