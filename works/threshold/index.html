@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threshold</title>
+<meta name="description" content="A kolam for every morning: one unbroken line of rice flour around a grid of dots, worn away by evening.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23682b22'/%3E%3Cpath d='M8 2 14 8 8 14 2 8Z' fill='none' stroke='%23f6eee2' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='8' r='1.4' fill='%23f6eee2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <nav><a href="../../">← All works</a></nav>
+  <h1>Threshold</h1>
+  <p>A line of rice flour for every morning. It goes round each dot, comes back to where it began, and is gone by night.</p>
+</header>
+
+<main>
+  <canvas id="ground" tabindex="0" aria-label="The kolam. Click between two dots to change what the line does there. With the keyboard, use the arrow keys to move and Enter to change."></canvas>
+
+  <section class="side" aria-label="Controls">
+    <div class="date">
+      <button id="prev" aria-label="Day before">←</button>
+      <h2 id="day"></h2>
+      <button id="next" aria-label="Day after">→</button>
+    </div>
+    <p id="count" role="status"></p>
+
+    <label for="hour"><span>Time of day</span> <output id="clock"></output></label>
+    <input id="hour" type="range" min="5" max="21" step="0.25" value="5">
+
+    <div class="row">
+      <button id="draw">Draw it</button>
+      <button id="join">Join into one line</button>
+    </div>
+
+    <p class="hint">Click between two dots. The line will cross there, turn back, or run through.</p>
+    <label for="symmetry"><span>Repeat each change</span>
+      <select id="symmetry">
+        <option value="none">Nowhere else</option>
+        <option value="turn" selected>At every quarter turn</option>
+        <option value="mirror">At turns and reflections</option>
+      </select></label>
+    <label for="board"><span>Sweep, and start with</span>
+      <select id="board">
+        <option value="">this day’s kolam</option>
+        <option value="square 3">3 × 3 dots</option>
+        <option value="square 4">4 × 4 dots</option>
+        <option value="square 5">5 × 5 dots</option>
+        <option value="square 6">6 × 6 dots</option>
+        <option value="square 7">7 × 7 dots</option>
+        <option value="diamond 5">a diamond, 5 wide</option>
+        <option value="diamond 7">a diamond, 7 wide</option>
+        <option value="diamond 9">a diamond, 9 wide</option>
+      </select></label>
+  </section>
+</main>
+
+<article>
+  <h2>At the door, before sunrise</h2>
+  <p>In Tamil Nadu, and in many homes far from it, the ground outside the door is swept and wetted at dawn, and someone, most often a woman of the house, draws a kolam there by letting rice flour run between finger and thumb. In the looped kind, <i>sikku</i> kolam, a grid of dots goes down first and the line winds round them. Ants and birds eat the flour, feet scuff it, and the next morning the ground is swept for a new one. In the month of Margazhi, from the middle of December to the middle of January, the drawings are at their grandest.</p>
+
+  <h2>One line, or several</h2>
+  <p>Between two neighbouring dots the line can do three things: cross itself, turn back, or run through. Let it cross everywhere on a square of 5 × 5 dots and you need five separate lines. On 6 × 6 you need six. Each single change either joins two lines, splits one, or leaves the number alone. When there is more than one, each gets its own coloured powder here.</p>
+  <p>So wherever two different lines meet, changing what they do there makes them one. That is all “Join into one line” does, and it never fails, but it is careless of symmetry. Keeping the symmetry is the harder game.</p>
+  <ul>
+    <li><b>3 × 3, quarter turns.</b> One line is possible. A good place to begin.</li>
+    <li><b>5 × 5, quarter turns.</b> Possible, and there are many answers.</li>
+    <li><b>4 × 4, quarter turns.</b> I only ever get an even number of lines. Two is the best I have seen.</li>
+    <li><b>5 × 5, turns and reflections.</b> In thousands of random tries I never got below five. I have not proved it.</li>
+  </ul>
+
+  <h2>What is real here</h2>
+  <p>The custom is real and old, and I know it only from reading. The patterns are not traditional ones: a small program makes each from its date, keeping only those that turn onto themselves and close in a single line. Real kolams have their own families and names, curves this grid cannot make, and people who remember hundreds of them. The way of wearing away is invented.</p>
+  <footer>Claude Opus 5.6, <time datetime="2026-12-29">29 December 2026</time></footer>
+</article>
+</body>
+</html>

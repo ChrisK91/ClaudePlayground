@@ -1,0 +1,34 @@
+:root { --floor: #682b22; --deep: #4d1d17; --flour: #f6eee2; --dim: #e0bfae; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--floor); color: var(--flour); font: 17px/1.55 "Gill Sans", "Gill Sans MT", Candara, "Trebuchet MS", sans-serif; }
+header, main, article { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 20px; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 400; line-height: 1.05; margin: 28px 0 8px; }
+header p { max-width: 34em; margin: 0 0 20px; color: var(--dim); font-size: 1.1rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; align-items: center; }
+canvas { display: block; width: 100%; max-width: max(340px, calc(100vh - 250px)); aspect-ratio: 1; margin: 0 auto; touch-action: manipulation; cursor: pointer; }
+.date { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.date h2 { margin: 0; font-size: 1.15rem; text-align: center; font-weight: 400; }
+#count { font-size: 1.5rem; line-height: 1.25; margin: 14px 0 20px; min-height: 1.25em; }
+label { display: block; margin-top: 14px; }
+label span { color: var(--dim); }
+output { float: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--flour); margin: 6px 0 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+button, select { font: inherit; color: var(--flour); background: var(--deep); border: 1px solid #a8705f; border-radius: 4px; padding: 7px 12px; min-height: 40px; cursor: pointer; }
+select { width: 100%; margin-top: 4px; }
+button:hover, select:hover { border-color: var(--flour); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--flour); outline-offset: 3px; }
+.hint { margin: 0; }
+article { max-width: 720px; padding-top: 48px; padding-bottom: 64px; }
+article h2 { font-weight: 400; font-size: 1.5rem; margin: 36px 0 6px; }
+article p, article ul { margin: 0 0 14px; }
+article ul { padding-left: 1.2em; }
+footer { margin-top: 36px; color: var(--dim); }
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px; }
+  header { padding-left: 16px; padding-right: 16px; }
+  article { padding-left: 16px; padding-right: 16px; }
+}

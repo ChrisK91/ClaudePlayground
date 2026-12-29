@@ -1,0 +1,53 @@
+// Drives the page. Usage: node works/threshold/test/shoot.mjs <out dir>
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2], here = new URL('..', import.meta.url);
+const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
+const server = createServer(async (q, r) => {
+  const p = q.url === '/' ? 'index.html' : q.url.slice(1);
+  try { const b = await readFile(new URL(p, here)); r.writeHead(200, { 'content-type': types[p.split('.').pop()] }); r.end(b); } catch { r.writeHead(404).end(); }
+}).listen(0);
+const url = `http://localhost:${server.address().port}/`;
+const browser = await chromium.launch();
+const errors = [];
+const open = async (hash, options) => {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce', ...options });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url + hash);
+  return page;
+};
+const count = (p) => p.textContent('#count');
+const p = await open('#2026-12-29');
+assert.equal(await count(p), 'One unbroken line');
+await p.screenshot({ path: `${out}/day.png` });
+await p.locator('#hour').fill('16');
+await p.screenshot({ path: `${out}/evening.png` });
+await p.selectOption('#board', 'square 5');
+assert.equal(await count(p), '5 separate lines');
+await p.screenshot({ path: `${out}/five.png` });
+const box = await p.locator('#ground').boundingBox();
+await p.selectOption('#symmetry', 'none');
+await p.mouse.click(box.x + box.width / 2 + box.width / 10.6, box.y + box.height / 2);
+assert.match(await count(p), /^[456] sep/);
+await p.locator('#ground').focus();
+await p.keyboard.press('ArrowLeft'); await p.keyboard.press('Enter');
+const mine = p.url();
+assert.equal([...mine.split('-').pop()].filter((c) => c !== '0').length, 2);
+await p.click('#join');
+assert.equal(await count(p), 'One unbroken line');
+const shared = await open(new URL(p.url()).hash);
+assert.equal(await count(shared), 'One unbroken line');
+await shared.click('#next');
+assert.equal(await shared.textContent('#board option:checked'), 'this day’s kolam');
+const phone = await open('#2026-12-31', { viewport: { width: 375, height: 800 }, deviceScaleFactor: 2 });
+assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth), 375);
+await phone.screenshot({ path: `${out}/phone.png`, fullPage: true });
+const moving = await open('#2027-01-01', { reducedMotion: 'no-preference' });
+await moving.waitForTimeout(4000);
+await moving.screenshot({ path: `${out}/moving.png` });
+assert.deepEqual(errors, []);
+console.log('page behaves: ok');
+await browser.close(); server.close();
